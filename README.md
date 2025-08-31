@@ -169,7 +169,7 @@ cd Kairos
 ### 🔥 Our Passion
 *We created Kairos because we believe technology can end hunger and food injustice.*
 
-### 🎯 Our Strengths for the Hackathon
+### 🎯 Our Strengths 
 1. **Validated Real Problem** - Addressing agricultural waste ($1.6T USD annually)
 2. **Comprehensive Approach** - Covering the entire chain: producer → transporter → consumer
 3. **Modern Technology** - Cutting-edge stack (Rust, Dioxus, Solana) implemented from scratch
