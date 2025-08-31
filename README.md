@@ -62,18 +62,27 @@
 - **Instant payments** upon delivery completion
 
 ### 📊 Intelligent Dashboard
+<img width="667" height="841" alt="image" src="https://github.com/user-attachments/assets/6761eac0-c50a-466a-a295-09822bd0ed79" />
+<img width="671" height="1018" alt="image" src="https://github.com/user-attachments/assets/5806457a-73cd-4c8e-b935-5167d2fce824" />
+
 - **Real-time visibility** of the entire chain
 - **Advanced metrics** and customized KPIs
 - **Automatic reports** and smart alerts
 - **Mobile-first** optimized interface
 
 ### 🔐 Complete RBAC System
+<img width="670" height="1025" alt="image" src="https://github.com/user-attachments/assets/a646e905-43a3-4722-a7ac-c99a7801cb66" />
+<img width="670" height="1025" alt="image" src="https://github.com/user-attachments/assets/8001478d-1fc4-4a30-b962-51fc29d01b79" />
+
+
 - **Granular role-based access control**
 - **Producer, Transporter, Distributor, Consumer** roles
 - **Dynamic permissions** by user type and operation
 - **Complete audit** of all system actions
 
 ### 🛠️ 100% Custom Development
+<img width="841" height="498" alt="image" src="https://github.com/user-attachments/assets/f2cc0d7b-d1da-4fda-a8f0-7e822cdb8408" />
+
 - **Code written from scratch** - No pre-built frameworks
 - **AI-generated + human review** - All double-checked by engineers
 - **Tailored design** - Specifically adapted for the agricultural sector
