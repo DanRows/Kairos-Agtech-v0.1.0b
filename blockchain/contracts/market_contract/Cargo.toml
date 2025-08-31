@@ -1,0 +1,21 @@
+[package]
+name = "market_contract"
+version = "0.1.0"
+description = "Smart contract for agricultural marketplace with escrow system"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "market_contract"
+
+[features]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+default = []
+
+[dependencies]
+anchor-lang = "0.29.0"
+anchor-spl = {version = "0.29.0", features = ["token"]}
+solana-program = "1.18.0"

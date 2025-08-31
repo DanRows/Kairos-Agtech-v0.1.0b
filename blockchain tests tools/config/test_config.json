@@ -1,0 +1,143 @@
+{
+  "networks": {
+    "devnet": {
+      "rpc_url": "https://api.devnet.solana.com",
+      "faucet_url": "https://faucet.solana.com",
+      "explorer_url": "https://explorer.solana.com",
+      "contracts": {
+        "trace_contract": {
+          "program_id": "Trace1111111111111111111111111111111111",
+          "deployed": false
+        },
+        "market_contract": {
+          "program_id": "Market111111111111111111111111111111111",
+          "deployed": false
+        }
+      }
+    },
+    "testnet": {
+      "rpc_url": "https://api.testnet.solana.com",
+      "faucet_url": "https://faucet.solana.com",
+      "explorer_url": "https://explorer.solana.com",
+      "contracts": {
+        "trace_contract": {
+          "program_id": "",
+          "deployed": false
+        },
+        "market_contract": {
+          "program_id": "",
+          "deployed": false
+        }
+      }
+    },
+    "mainnet": {
+      "rpc_url": "https://api.mainnet.solana.com",
+      "explorer_url": "https://explorer.solana.com",
+      "contracts": {
+        "trace_contract": {
+          "program_id": "",
+          "deployed": false
+        },
+        "market_contract": {
+          "program_id": "",
+          "deployed": false
+        }
+      }
+    }
+  },
+  "test_wallets": {
+    "dev_wallet_1": "7xKXtg2CW87Qx5T6fL9KQDbHd1F1JnCzq7JRtqNuB7mj",
+    "dev_wallet_2": "8xKXtg2CW87Qx5T6fL9KQDbHd1F1JnCzq7JRtqNuB8mj",
+    "test_wallet_1": "",
+    "test_wallet_2": ""
+  },
+  "test_data": {
+    "sample_products": [
+      {
+        "id": "PROD_001",
+        "name": "Tomates Orgánicos Premium",
+        "producer": "Finca Los Andes",
+        "location": "Mendoza, Argentina",
+        "quality_data": {
+          "ph": 7.2,
+          "humidity": 65,
+          "certifications": ["organic", "fair_trade"]
+        }
+      },
+      {
+        "id": "PROD_002",
+        "name": "Uvas Malbec",
+        "producer": "Bodega Santa Ana",
+        "location": "Salta, Argentina",
+        "quality_data": {
+          "ph": 6.8,
+          "humidity": 55,
+          "certifications": ["organic", "sustainable"]
+        }
+      }
+    ],
+    "sample_lots": [
+      {
+        "id": "LOT_001",
+        "product_id": "PROD_001",
+        "quantity": 1000,
+        "unit": "kg",
+        "price_per_unit": 2.5,
+        "currency": "SOL"
+      },
+      {
+        "id": "LOT_002",
+        "product_id": "PROD_002",
+        "quantity": 500,
+        "unit": "kg",
+        "price_per_unit": 3.0,
+        "currency": "SOL"
+      }
+    ],
+    "sample_transactions": [
+      {
+        "type": "lot_sale",
+        "lot_id": "LOT_001",
+        "buyer_wallet": "7xKXtg2CW87Qx5T6fL9KQDbHd1F1JnCzq7JRtqNuB7mj",
+        "seller_wallet": "8xKXtg2CW87Qx5T6fL9KQDbHd1F1JnCzq7JRtqNuB8mj",
+        "price": 2500.0,
+        "currency": "SOL"
+      },
+      {
+        "type": "escrow_payment",
+        "lot_id": "LOT_002",
+        "buyer_wallet": "7xKXtg2CW87Qx5T6fL9KQDbHd1F1JnCzq7JRtqNuB7mj",
+        "seller_wallet": "8xKXtg2CW87Qx5T6fL9KQDbHd1F1JnCzq7JRtqNuB8mj",
+        "amount": 1500.0
+      }
+    ]
+  },
+  "performance_targets": {
+    "transaction_confirmation": {
+      "target_ms": 30000,
+      "warning_ms": 60000
+    },
+    "api_response": {
+      "target_ms": 1000,
+      "warning_ms": 3000
+    },
+    "contract_call": {
+      "target_ms": 5000,
+      "warning_ms": 15000
+    }
+  },
+  "alerts": {
+    "contract_down": {
+      "enabled": true,
+      "threshold_minutes": 5
+    },
+    "high_latency": {
+      "enabled": true,
+      "threshold_ms": 10000
+    },
+    "low_balance": {
+      "enabled": true,
+      "threshold_sol": 0.1
+    }
+  }
+}

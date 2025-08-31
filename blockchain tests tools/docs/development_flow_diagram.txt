@@ -1,0 +1,319 @@
+# 🚀 FLUJO DE DESARROLLO KAIROS BLOCKCHAIN - DIAGRAMA VISUAL
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                           KAIROS BLOCKCHAIN                                     │
+│                    FLUJO DE DESARROLLO COMPLETO                                │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│                 │    │                 │    │                 │    │                 │
+│   💡 IDEA       │───▶│   📋 PLAN       │───▶│   🚀 DEV        │───▶│   🧪 TEST       │
+│   NUEVA FUNC    │    │   REQUISITOS    │    │   IMPLEMENT     │    │   VALIDACIÓN    │
+│                 │    │                 │    │                 │    │                 │
+└─────────────────┘    └─────────────────┘    └─────────────────┘    └─────────────────┘
+         │                       │                       │                       │
+         │                       │                       │                       │
+         ▼                       ▼                       ▼                       ▼
+
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│                 │    │                 │    │                 │    │                 │
+│ 🔍 CODE REVIEW  │    │   🚀 DEPLOY     │    │   📊 MONITOR    │    │   🔄 MANT       │
+│   CALIDAD        │    │   PRODUCCIÓN   │    │   SISTEMA       │    │   CONTINUO      │
+│                 │    │                 │    │                 │    │                 │
+└─────────────────┘    └─────────────────┘    └─────────────────┘    └─────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                           DETALLE POR FASE                                      │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+═════════════════════════════════════════════════════════════════════════════════════
+FASE 1: 💡 IDEA Y PLANIFICACIÓN
+═════════════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                           PLANIFICACIÓN                                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ • Definir requisitos específicos                                              │
+│ • Análisis de impacto en el sistema                                           │
+│ • Diseño técnico y arquitectónico                                             │
+│ • Estimación de esfuerzo y recursos                                           │
+│ • Creación de issues y milestones                                             │
+│ • Definición de criterios de aceptación                                       │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ • Asignación de responsable                                                   │
+│ • Timeline y dependencias                                                     │
+│ • Riesgos identificados                                                      │
+│ • Plan de mitigación                                                         │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+═════════════════════════════════════════════════════════════════════════════════════
+FASE 2: 🚀 DESARROLLO POR CAPAS
+═════════════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│                 │    │                 │    │                 │
+│  🏗️ CONTRATOS   │    │   🔧 BACKEND    │    │   🎨 FRONTEND   │
+│  INTELIGENTES   │    │    APIs REST    │    │   COMPONENTES   │
+│                 │    │                 │    │                 │
+│ • TraceContract │    │ • Servicios     │    │ • WalletConn    │
+│ • MarketContract│    │ • Handlers      │    │ • TransactionSt │
+│ • EscrowSystem  │    │ • Validaciones  │    │ • SaleModal     │
+└─────────────────┘    └─────────────────┘    └─────────────────┘
+         │                       │                       │
+         │                       │                       │
+         ▼                       ▼                       ▼
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                        INTEGRACIÓN HORIZONTAL                                   │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ • Contratos ↔ Backend (CPI - Cross Program Invocation)                        │
+│ • Backend ↔ Frontend (HTTP APIs + WebSockets)                                 │
+│ • Frontend ↔ Wallets (Phantom/Solflare integration)                           │
+│ • Testing end-to-end de todo el flujo                                          │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+═════════════════════════════════════════════════════════════════════════════════════
+FASE 3: 🧪 TESTING PIRÁMIDE
+═════════════════════════════════════════════════════════════════════════════════════
+
+                           🧪 TESTS E2E (5-10%)
+                    ┌─────────────────────────────┐
+                    │ Tests completos de usuario  │
+                    │ Flujos críticos validados   │
+                    │ UI/UX testing               │
+                    └─────────────────────────────┘
+                                    ▲
+                                    │
+                         🔗 INTEGRATION (20%)
+                    ┌─────────────────────────────┐
+                    │ API testing                 │
+                    │ Contract interaction        │
+                    │ Data flow validation        │
+                    │ Error scenarios             │
+                    └─────────────────────────────┘
+                                    ▲
+                                    │
+                       🧩 UNIT TESTS (70-75%)
+                    ┌─────────────────────────────┐
+                    │ Contract functions          │
+                    │ Service methods             │
+                    │ Component logic             │
+                    │ Utility functions           │
+                    └─────────────────────────────┘
+
+═════════════════════════════════════════════════════════════════════════════════════
+FASE 4: 🔍 CODE REVIEW Y QA
+═════════════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│                 │    │                 │    │                 │    │                 │
+│   👥 PEER       │───▶│   🔒 SECURITY   │───▶│   ⚡ PERF       │───▶│   📚 DOCS      │
+│   REVIEW        │    │   AUDIT         │    │   ANALYSIS      │    │   REVIEW        │
+│                 │    │                 │    │                 │    │                 │
+└─────────────────┘    └─────────────────┘    └─────────────────┘    └─────────────────┘
+         │                       │                       │                       │
+         │                       │                       │                       │
+         ▼                       ▼                       ▼                       ▼
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                        CHECKLIST DE CALIDAD                                     │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ ✅ Arquitectura sigue patrones establecidos                                    │
+│ ✅ No hay vulnerabilidades de seguridad conocidas                              │
+│ ✅ Performance no se degrada vs baseline                                       │
+│ ✅ Tests cubren funcionalidades críticas                                       │
+│ ✅ Documentación está actualizada                                              │
+│ ✅ No hay código legacy o técnico debt                                         │
+│ ✅ Funcionalidad probada en entornos staging                                   │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+═════════════════════════════════════════════════════════════════════════════════════
+FASE 5: 🚀 DESPLIEGUE POR ENTORNOS
+═════════════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────┐         ┌─────────────────┐         ┌─────────────────┐
+│                 │         │                 │         │                 │
+│   🧪 DEVNET     │───────▶│   🧪 TESTNET    │───────▶│   🚀 MAINNET    │
+│   Desarrollo    │         │   Staging       │         │   Producción    │
+│                 │         │                 │         │                 │
+│ • Desarrollo    │         │ • Validación    │         │ • Usuarios      │
+│ • Testing       │         │ • QA completa   │         │ • Producción    │
+│ • Experiment    │         │ • Performance   │         │ • Revenue       │
+└─────────────────┘         └─────────────────┘         └─────────────────┘
+         │                         │                         │
+         │                         │                         │
+         ▼                         ▼                         ▼
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                     PIPELINE DE DESPLIEGUE                                     │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ 1. 🚀 Build & Test → 2. 🚀 Deploy Contracts → 3. 🚀 Deploy Backend            │
+│ 4. 🚀 Deploy Frontend → 5. 🔍 Health Checks → 6. 📊 Monitoring Setup          │
+│ 7. 📢 Team Notification → 8. 📋 Documentation Update                          │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+═════════════════════════════════════════════════════════════════════════════════════
+FASE 6: 📊 MONITOREO Y MANTENIMIENTO
+═════════════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│                 │    │                 │    │                 │    │                 │
+│   📊 MÉTRICAS   │    │   🚨 ALERTAS    │    │   🔍 LOGS      │    │   📈 REPORTS    │
+│   TIEMPO REAL   │    │   AUTOMÁTICAS   │    │   DETALLADOS   │    │   PERIÓDICOS    │
+│                 │    │                 │    │                 │    │                 │
+│ • Latencia API  │    │ • Contrato down │    │ • Errores      │    │ • Performance   │
+│ • TPS contratos │    │ • Balance bajo  │    │ • Transacciones│    │ • Uso recursos  │
+│ • Error rate    │    │ • Alta latencia │    │ • Eventos       │    │ • Growth        │
+└─────────────────┘    └─────────────────┘    └─────────────────┘    └─────────────────┘
+         │                       │                       │                       │
+         │                       │                       │                       │
+         ▼                       ▼                       ▼                       ▼
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                    DASHBOARD DE OPERACIONES                                     │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ ┌─────────────────────────────────────────────────────────────────────────────┐ │
+│ │                            KAIROS OPS DASHBOARD                             │ │
+│ ├─────────────────────────────────────────────────────────────────────────────┤ │
+│ │ Status: 🟢 All Systems Operational          Last Update: 2024-01-XX 14:30  │ │
+│ │                                                                             │ │
+│ │ 🚀 BLOCKCHAIN CONTRACTS                    🔧 BACKEND APIs                  │ │
+│ │ ┌─────────────────────────────────────┐  ┌─────────────────────────────────────┐ │
+│ │ │ TraceContract: 🟢 Active          │  │ │ Health: 🟢 200ms              │  │
+│ │ │ MarketContract: 🟢 Active         │  │ │ Auth: 🟢 150ms                │  │
+│ │ │ EscrowContract: 🟢 Active         │  │ │ Blockchain: 🟢 300ms          │  │
+│ │ └─────────────────────────────────────┘  └─────────────────────────────────────┘ │
+│ │                                                                             │ │
+│ │ 🎨 FRONTEND PERFORMANCE                   🌐 NETWORK STATUS                  │ │
+│ │ ┌─────────────────────────────────────┐  ┌─────────────────────────────────────┐ │
+│ │ │ Page Load: 🟢 1.2s               │  │ │ Devnet: 🟢 50ms               │  │
+│ │ │ Time to Interactive: 🟢 2.1s     │  │ │ Testnet: 🟢 75ms             │  │
+│ │ │ Bundle Size: 🟡 2.8MB            │  │ │ Mainnet: 🟢 120ms            │  │
+│ │ └─────────────────────────────────────┘  └─────────────────────────────────────┘ │
+│ │                                                                             │ │
+│ │ 📊 USAGE METRICS                        🚨 ACTIVE ALERTS                    │ │
+│ │ ┌─────────────────────────────────────┐  ┌─────────────────────────────────────┐ │
+│ │ │ Daily Active Users: 1,247         │  │ │ ⚠️ High Latency (2)            │  │
+│ │ │ Transactions Today: 3,456         │  │ │ 🔴 Contract Down (0)           │  │
+│ │ │ API Calls: 45,678                 │  │ │ 🟡 Low Balance (1)            │  │
+│ │ └─────────────────────────────────────┘  └─────────────────────────────────────┘ │
+│ └─────────────────────────────────────────────────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+═════════════════════════════════════════════════════════════════════════════════════
+HERRAMIENTAS DE DESARROLLO UTILIZADAS
+═════════════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                  BLOCKCHAIN TESTS TOOLS                                        │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ 🛠️ Scripts Principales:                                                        │
+│   • run_all.sh           - Orquestador maestro                                │
+│   • setup_blockchain_env.sh - Configuración completa                          │
+│   • deploy_contracts.sh   - Despliegue automatizado                          │
+│   • test_contracts.sh     - Suite completa de tests                           │
+│   • monitor_contracts.sh  - Monitoreo continuo                                │
+│                                                                                 │
+│ 📚 Documentación:                                                              │
+│   • development_workflow.md - Guía completa de desarrollo                      │
+│   • integration_guide.md   - Guía de integración                              │
+│                                                                                 │
+│ 📋 Templates:                                                                  │
+│   • development_checklist.md - Checklist por desarrollo                        │
+│                                                                                 │
+│ 🎯 Funcionalidades:                                                            │
+│   • Automatización completa del ciclo de desarrollo                           │
+│   • Testing exhaustivo (Unit, Integration, E2E)                               │
+│   • Monitoreo en tiempo real con alertas                                      │
+│   • Despliegue multi-entorno (devnet/testnet/mainnet)                         │
+│   • Documentación automática y reportes                                       │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+═════════════════════════════════════════════════════════════════════════════════════
+FLUJO DE TRABAJO TÍPICO
+═════════════════════════════════════════════════════════════════════════════════════
+
+1. 💡 IDEA → 2. 📋 PLAN → 3. 🚀 DEV → 4. 🧪 TEST → 5. 🔍 REVIEW
+   ↓            ↓            ↓            ↓            ↓
+6. 🚀 DEPLOY → 7. 📊 MONITOR → 8. 🔄 MAINTAIN → 9. 📈 SCALE
+   ↓            ↓            ↓            ↓            ↓
+10. 📚 DOCS → 11. 🎯 OPTIMIZE → 12. 🔄 REPEAT
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                           WORKFLOW SUMMARY                                       │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ • FASE 1: Planificación y diseño (20% del tiempo)                              │
+│ • FASE 2: Desarrollo por capas (40% del tiempo)                                │
+│ • FASE 3: Testing exhaustivo (25% del tiempo)                                  │
+│ • FASE 4: Code review y QA (10% del tiempo)                                    │
+│ • FASE 5: Despliegue controlado (5% del tiempo)                                │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ • Total: 100% del tiempo de desarrollo                                         │
+│ • Calidad garantizada en cada fase                                             │
+│ • Automatización máxima para eficiencia                                        │
+│ • Monitoreo continuo para estabilidad                                          │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+═════════════════════════════════════════════════════════════════════════════════════
+PRINCIPIOS FUNDAMENTALES
+═════════════════════════════════════════════════════════════════════════════════════
+
+🔄 AUTOMATIZACIÓN
+"Todo proceso repetible debe estar automatizado"
+• Scripts para setup, deploy, test, monitor
+• CI/CD pipelines automáticos
+• Reportes generados automáticamente
+
+🧪 TESTING FIRST
+"Los tests guían el desarrollo, no lo siguen"
+• Tests unitarios >95% cobertura
+• Tests de integración end-to-end
+• Tests de performance y carga
+
+📊 OBSERVABILIDAD
+"Todo componente debe ser monitoreable"
+• Métricas en tiempo real
+• Alertas automáticas
+• Dashboards operativos
+
+🔒 SEGURIDAD
+"La seguridad es responsabilidad de todos"
+• Validaciones en múltiples capas
+• Auditorías de seguridad regulares
+• Manejo robusto de errores
+
+📚 DOCUMENTACIÓN
+"El código sin documentación es deuda técnica"
+• Documentación viva y actualizada
+• Guías para desarrolladores
+• Runbooks para operaciones
+
+═════════════════════════════════════════════════════════════════════════════════════
+ÉXITO DEL FLUJO
+═════════════════════════════════════════════════════════════════════════════════════
+
+✅ CALIDAD GARANTIZADA
+• Tests automatizados previenen regresiones
+• Code reviews aseguran estándares
+• Monitoreo detecta problemas temprano
+
+✅ VELOCIDAD DE DESARROLLO
+• Automatización reduce tiempo manual
+• Templates reutilizables aceleran setup
+• CI/CD pipelines despliegan automáticamente
+
+✅ ESCALABILIDAD ASEGURADA
+• Arquitectura modular facilita crecimiento
+• Monitoreo guía optimizaciones
+• Testing valida performance
+
+✅ CONFIANZA DEL EQUIPO
+• Procesos estandarizados reducen incertidumbre
+• Métricas objetivas miden progreso
+• Documentación preserva conocimiento
+
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│   🎉 ESTE FLUJO TRANSFORMA EL DESARROLLO BLOCKCHAIN DE MANUAL A AUTOMATIZADO   │
+│   🚀 ASEGURA CALIDAD, VELOCIDAD Y ESCALABILIDAD EN CADA DESARROLLO             │
+│   📈 CONSTRUYE UNA BASE SÓLIDA PARA EL CRECIMIENTO FUTURO                      │
+└─────────────────────────────────────────────────────────────────────────────────┘

@@ -1,0 +1,9 @@
+timestamp,trace_status,trace_balance,market_status,market_balance,slot,block_height,ping
+2025-08-30T14:59:26-03:00,inactive,0 SOL,inactive,0 SOL,unknown,unknown,timeout
+2025-08-30T15:01:17-03:00,inactive,0 SOL,inactive,0 SOL,unknown,unknown,timeout
+2025-08-30T15:02:15-03:00,inactive,0 SOL,inactive,0 SOL,,,
+2025-08-30T15:03:04-03:00,inactive,0 SOL,inactive,0 SOL,,,
+2025-08-30T15:03:52-03:00,inactive,0 SOL,inactive,0 SOL,,,
+2025-08-30T15:04:40-03:00,inactive,0 SOL,inactive,0 SOL,,,
+2025-08-30T15:05:29-03:00,inactive,0 SOL,inactive,0 SOL,,,
+2025-08-30T15:06:18-03:00,inactive,0 SOL,inactive,0 SOL,,,

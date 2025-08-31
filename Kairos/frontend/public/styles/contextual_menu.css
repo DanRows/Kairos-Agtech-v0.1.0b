@@ -1,0 +1,218 @@
+/* Estilos para menús contextuales */
+
+/* Contenedor del menú */
+.contextual-menu-container {
+  position: relative;
+  display: inline-block;
+}
+
+/* Trigger del menú */
+.menu-trigger {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  transition: all 0.2s ease;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.menu-trigger:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.menu-trigger:focus {
+  outline: 2px solid rgba(59, 130, 246, 0.5);
+  outline-offset: 2px;
+}
+
+/* Menú desplegable */
+.contextual-menu {
+  position: absolute;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  z-index: 50;
+  min-width: 200px;
+  max-width: 300px;
+  padding: 0.25rem 0;
+  overflow: hidden;
+}
+
+/* Posiciones del menú */
+.menu-bottom-left {
+  bottom: 100%;
+  left: 0;
+  margin-bottom: 0.25rem;
+}
+
+.menu-bottom-right {
+  bottom: 100%;
+  right: 0;
+  margin-bottom: 0.25rem;
+}
+
+.menu-top-left {
+  top: 100%;
+  left: 0;
+  margin-top: 0.25rem;
+}
+
+.menu-top-right {
+  top: 100%;
+  right: 0;
+  margin-top: 0.25rem;
+}
+
+/* Posición por defecto para main-menu-trigger */
+.main-menu-trigger {
+  position: relative;
+}
+
+.contextual-menu-container .contextual-menu {
+  z-index: 1000;
+}
+
+/* Items del menú */
+.menu-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: #374151;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  background: none;
+  text-align: left;
+}
+
+.menu-item:hover {
+  background-color: #f3f4f6;
+  color: #111827;
+}
+
+.menu-item:focus {
+  background-color: #f3f4f6;
+  color: #111827;
+  outline: none;
+}
+
+.menu-item.disabled {
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.menu-item.disabled:hover {
+  background-color: transparent;
+  color: #9ca3af;
+}
+
+.menu-item.danger {
+  color: #dc2626;
+}
+
+.menu-item.danger:hover {
+  background-color: #fef2f2;
+  color: #dc2626;
+}
+
+/* Iconos del menú */
+.menu-icon {
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.5rem;
+  flex-shrink: 0;
+}
+
+/* Etiquetas del menú */
+.menu-label {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Atajos de teclado */
+.menu-shortcut {
+  margin-left: auto;
+  padding-left: 0.5rem;
+  font-size: 0.75rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+/* Separadores */
+.menu-separator {
+  height: 1px;
+  background-color: #e5e7eb;
+  margin: 0.25rem 0;
+}
+
+/* Estilos específicos para triggers */
+.wallet-menu-trigger {
+  color: #7c3aed;
+}
+
+.wallet-menu-trigger:hover {
+  background-color: rgba(124, 58, 237, 0.1);
+}
+
+.blockchain-menu-trigger {
+  color: #059669;
+}
+
+.blockchain-menu-trigger:hover {
+  background-color: rgba(5, 150, 105, 0.1);
+}
+
+.reports-menu-trigger {
+  color: #dc2626;
+}
+
+.reports-menu-trigger:hover {
+  background-color: rgba(220, 38, 38, 0.1);
+}
+
+.actions-menu-trigger {
+  color: #d97706;
+}
+
+.actions-menu-trigger:hover {
+  background-color: rgba(217, 119, 6, 0.1);
+}
+
+/* Animación de entrada/salida */
+.contextual-menu {
+  animation: menu-appear 0.15s ease-out;
+}
+
+@keyframes menu-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .contextual-menu {
+    min-width: 180px;
+    max-width: calc(100vw - 2rem);
+  }
+
+  .menu-item {
+    padding: 0.625rem 1rem;
+    font-size: 0.9rem;
+  }
+}

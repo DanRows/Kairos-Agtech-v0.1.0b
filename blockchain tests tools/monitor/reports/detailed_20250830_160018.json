@@ -1,0 +1,19 @@
+{
+    "timestamp": "2025-08-30T16:00:18-03:00",
+    "network": "devnet",
+    "contracts": {
+        "trace_contract": {"name":"TraceContract","program_id":"Trace1111111111111111111111111111111111","status":"inactive","balance":"0 SOL","executable":"unknown"},
+        "market_contract": {"name":"MarketContract","program_id":"Market111111111111111111111111111111111","status":"inactive","balance":"0 SOL","executable":"unknown"}
+    },
+    "network_metrics": {"slot":"404592073","block_height":"unknown","ping":"965ms
+timeout"},
+    "recent_transactions": {
+        "trace_contract": [],
+        "market_contract": []
+    },
+    "system_info": {
+        "solana_version": "solana-cli 1.18.4 (src:356c6a38; feat:3352961542, client:SolanaLabs)",
+        "wallet_address": "iMEaQ9xS83T6HzR9xuxWSt8uW8UPVVDuXBDwwBRYAdC",
+        "monitor_version": "1.0.0"
+    }
+}

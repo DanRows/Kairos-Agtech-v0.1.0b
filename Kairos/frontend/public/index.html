@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Configuración básica -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Kairos Agtech 🌱 - Logística Predictiva para el Agro</title>
+    
+    <!-- Meta SEO optimizado -->
+    <meta name="description" content="Plataforma avanzada de logística predictiva para el sector agrícola. Optimiza tu cadena de suministro con IA y análisis de datos.">
+    <meta name="keywords" content="agricultura, logística, predictiva, agtech, cadena suministro, IA, análisis de datos">
+    <meta name="author" content="Kairos Team">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="Spanish">
+    <meta name="geo.region" content="ES">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kairos.agtech.com/">
+    <meta property="og:title" content="Kairos Agtech - Logística Predictiva para el Agro">
+    <meta property="og:description" content="Revoluciona tu cadena de suministro agrícola con nuestra plataforma de logística predictiva basada en IA">
+    <meta property="og:image" content="/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="Kairos Agtech">
+    <meta property="og:locale" content="es_ES">
+    
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://kairos.agtech.com/">
+    <meta name="twitter:title" content="Kairos Agtech - Logística Predictiva">
+    <meta name="twitter:description" content="Plataforma de logística predictiva para el sector agrícola">
+    <meta name="twitter:image" content="/twitter-card.png">
+    <meta name="twitter:creator" content="@KairosAgtech">
+    <meta name="twitter:site" content="@KairosAgtech">
+    
+    <!-- Icons y favicons -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+    <link rel="mask-icon" href="/icons/safari-pinned-tab.svg" color="#2D7A32">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#2D7A32">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Kairos">
+    <meta name="msapplication-TileColor" content="#2D7A32">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="/styles.css" as="style">
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" as="style">
+    
+    <!-- Load styles -->
+    <link rel="stylesheet" href="/styles.css">
+    
+    <!-- Google Fonts optimizado -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://kairos.agtech.com/">
+    
+    <!-- DNS prefetch para performance -->
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    <link rel="dns-prefetch" href="//fonts.gstatic.com">
+    
+    <!-- Security headers -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    
+    <!-- Schema.org structured data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Kairos Agtech",
+        "description": "Plataforma avanzada de logística predictiva para el sector agrícola",
+        "url": "https://kairos.agtech.com",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web Browser",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "EUR"
+        },
+        "creator": {
+            "@type": "Organization",
+            "name": "Kairos Team",
+            "url": "https://kairos.agtech.com"
+        }
+    }
+    </script>
+</head>
+<body>
+    <!-- Loading screen optimizado -->
+    <div id="loading-screen" style="
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #2D7A32 0%, #4CAF50 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease-out;
+    ">
+        <img src="/logo.png" alt="Kairos Logo" style="width: 80px; height: 80px; margin-bottom: 20px;" data-dx-src="logo.png">
+        <div style="color: white; font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 500;">
+            Cargando Kairos...
+        </div>
+        <div style="
+            width: 200px;
+            height: 4px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 2px;
+            margin-top: 20px;
+            overflow: hidden;
+        ">
+            <div style="
+                width: 0%;
+                height: 100%;
+                background: white;
+                border-radius: 2px;
+                animation: loading-progress 2s ease-in-out infinite;
+            "></div>
+        </div>
+    </div>
+    
+    <!-- Main container for Dioxus app -->
+    <div id="main" style="min-height: 100vh; background: white;">
+        <!-- Dioxus se montará aquí -->
+        <div style="padding: 20px; text-align: center; color: #333;">
+            <h1>Kairos Agtech 🌱</h1>
+            <p>Logística Predictiva para el Agro</p>
+            <p>Inicializando aplicación...</p>
+        </div>
+    </div>
+    
+    <!-- Dioxus will inject the WASM script here -->
+    {dx-script}
+    
+    <!-- Loading animations -->
+    <style>
+        @keyframes loading-progress {
+            0% { width: 0%; }
+            50% { width: 70%; }
+            100% { width: 100%; }
+        }
+        
+        /* Loading screen styles */
+        #loading-screen {
+            opacity: 1;
+            transition: opacity 0.5s ease-out;
+        }
+        
+        #loading-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        /* Main container styles */
+        #main {
+            min-height: 100vh;
+            width: 100%;
+            opacity: 1;
+            transition: opacity 0.3s ease-in;
+        }
+        
+        /* Body styles when app is loaded */
+        body.app-loaded #loading-screen {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        body.app-loaded #main {
+            opacity: 1;
+        }
+    </style>
+    
+    <!-- Service Worker registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/sw.js', {
+                    scope: '/',
+                    updateViaCache: 'none'
+                })
+                    .then(function(registration) {
+                        console.log('✅ Service Worker registrado exitosamente:', registration);
+                        
+                        // Verificar actualizaciones
+                        registration.addEventListener('updatefound', () => {
+                            const newWorker = registration.installing;
+                            newWorker.addEventListener('statechange', () => {
+                                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                    console.log('🔄 Nueva versión disponible');
+                                }
+                            });
+                        });
+                    })
+                    .catch(function(registrationError) {
+                        console.warn('⚠️ Fallo en registro del Service Worker:', registrationError);
+                    });
+            });
+        }
+        
+        // Hide loading screen when app is ready
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.body.classList.add('app-loaded');
+                const loadingScreen = document.getElementById('loading-screen');
+                if (loadingScreen) {
+                    loadingScreen.classList.add('hidden');
+                    setTimeout(function() {
+                        if (loadingScreen) {
+                            loadingScreen.remove();
+                        }
+                    }, 500);
+                }
+            }, 1000);
+        });
+        
+        // También manejar cuando Dioxus esté listo
+        window.addEventListener('DOMContentLoaded', function() {
+            // Verificar si Dioxus ya está montado
+            const checkDioxusReady = setInterval(function() {
+                const mainElement = document.getElementById('main');
+                if (mainElement && mainElement.children.length > 1) {
+                    // Dioxus está montado, ocultar preloader
+                    clearInterval(checkDioxusReady);
+                    document.body.classList.add('app-loaded');
+                    const loadingScreen = document.getElementById('loading-screen');
+                    if (loadingScreen) {
+                        loadingScreen.classList.add('hidden');
+                        setTimeout(function() {
+                            if (loadingScreen) {
+                                loadingScreen.remove();
+                            }
+                        }, 500);
+                    }
+                }
+            }, 100);
+            
+            // Timeout de seguridad para evitar que se quede colgado
+            setTimeout(function() {
+                clearInterval(checkDioxusReady);
+                // Forzar la visibilidad si no se detectó Dioxus
+                document.body.classList.add('app-loaded');
+                const loadingScreen = document.getElementById('loading-screen');
+                if (loadingScreen) {
+                    loadingScreen.classList.add('hidden');
+                    setTimeout(function() {
+                        if (loadingScreen) {
+                            loadingScreen.remove();
+                        }
+                    }, 500);
+                }
+            }, 5000); // 5 segundos de timeout
+        });
+    </script>
+</body>
+</html>

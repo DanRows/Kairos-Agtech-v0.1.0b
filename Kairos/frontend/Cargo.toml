@@ -1,0 +1,82 @@
+# ===============================
+# Kairos Frontend - Cargo.toml
+# Optimizado para performance, seguridad y mantenibilidad
+# ===============================
+
+[package]
+name = "kairos-frontend"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+authors = ["Kairos Team <team@kairos.com>"]
+description = "Frontend web de Kairos - Plataforma de logística predictiva para el agro"
+repository = "https://github.com/kairos/kairos"
+license = "MIT"
+keywords = ["agtech", "logistics", "web", "wasm", "dioxus"]
+categories = ["web-programming", "wasm", "agriculture"]
+readme = "README.md"
+homepage = "https://kairos.agtech.com"
+documentation = "https://docs.kairos.agtech.com"
+
+# Configuración para crates.io
+publish = false  # Privado por ahora
+
+# ===============================
+# Dependencias Principales
+# ===============================
+[dependencies]
+# Framework Dioxus y Router - Versiones compatibles 0.7.0-rc.0
+dioxus = { version = "0.7.0-rc.0", features = ["web", "router"] }
+dioxus-web = { version = "0.7.0-rc.0", features = ["default", "devtools"] }
+dioxus-router = { version = "0.7.0-rc.0" }
+
+# Generación de números aleatorios para WASM
+getrandom = { version = "0.2", features = ["js"] }
+
+# Manejo de errores y logging en el navegador
+console_error_panic_hook = "0.1"
+console_log = { version = "1.0", features = ["color"] }
+log = { version = "0.4", features = ["std"] }
+
+# Serialización y deserialización
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Cliente HTTP y networking
+reqwest = { version = "0.11", features = ["json"] }
+gloo-net = { version = "0.3.1" }
+
+# Bindings de WASM
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+
+# APIs del navegador
+web-sys = { version = "0.3", features = ["console", "Window", "Document", "Element", "HtmlElement", "Node","Navigator", "Location", "Storage", "Clipboard"]}
+
+# Utilidades y helpers
+once_cell = "1.19"
+base64 = { version = "0.22", default-features = false, features = ["alloc"] }
+gloo-timers = { version = "0.2", features = ["futures"] }
+futures-util = "0.3"
+chrono = { version = "0.4", default-features = false, features = ["alloc"] }
+url = "2"
+hex = "0.4"
+
+# Dependencias de Solana para WASM
+
+
+# Crate común del workspace
+kairos-common = { path = "../kairos-common" }
+
+[dev-dependencies]
+wasm-bindgen-test = "0.3"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "kairos-frontend"
+path = "src/main.rs"
+
+ 

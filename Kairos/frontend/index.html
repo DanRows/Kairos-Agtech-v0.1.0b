@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Configuración básica para desarrollo -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Kairos Agtech 🌱 - Logística Predictiva para el Agro</title>
+    
+    <!-- Meta básicos -->
+    <meta name="description" content="Plataforma avanzada de logística predictiva para el sector agrícola">
+    <meta name="author" content="Kairos Team">
+    <meta name="theme-color" content="#2D7A32">
+    
+            <!-- Icons y favicons -->
+        <link rel="icon" type="image/x-icon" href="./favicon.png">
+        <link rel="icon" type="image/svg+xml" href="./logo.svg">
+        <link rel="icon" type="image/png" sizes="32x32" href="./logo.png">
+        <link rel="icon" type="image/png" sizes="192x192" href="./logo.png">
+        <link rel="apple-touch-icon" href="./logo.png">
+    
+    <!-- Manifest para PWA -->
+    <link rel="manifest" href="./manifest.json">
+    
+    <!-- Load styles -->
+    <link rel="stylesheet" href="./styles.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+            <!-- No preload necesario para logo inline -->
+</head>
+<body>
+    <!-- Loading Screen Kairos - Simple & Professional -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-container">
+            <!-- Logo principal -->
+            <div class="loading-logo-wrapper">
+                <img src="./assets/logo.svg" alt="Kairos" class="loading-logo" onerror="this.style.display='none'">  <!-- Logo SVG vectorial -->
+            </div>
+
+            <!-- Texto simple -->
+            <div class="loading-text">
+                <h1 class="loading-brand">Kairos</h1>
+                <p class="loading-tagline">Iniciando plataforma...</p>
+            </div>
+
+            <!-- Barra de progreso simple -->
+            <div class="loading-progress">
+                <div class="loading-progress-fill" id="loading-bar"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main container for Dioxus app -->
+    <div id="main" style="
+        min-height: 100vh; 
+        background: white;
+    ">
+        <!-- Dioxus se montará aquí -->
+    </div>
+    
+    <!-- Estilos del Loading Screen - Simple & Professional -->
+    <style>
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.3s ease-out;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loading-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            max-width: 320px;
+            padding: 2rem;
+        }
+
+        .loading-logo-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .loading-logo {
+            height: 80px;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+            /* Ajustes específicos para SVG */
+            display: block;
+            /* Prevenir interacciones */
+            pointer-events: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            -webkit-user-drag: none;
+            -moz-user-drag: none;
+            -ms-user-drag: none;
+            user-drag: none;
+        }
+
+        .loading-text {
+            text-align: center;
+        }
+
+        .loading-brand {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin: 0 0 0.5rem 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .loading-tagline {
+            font-size: 0.9rem;
+            color: #666666;
+            margin: 0;
+            font-weight: 400;
+        }
+
+        .loading-progress {
+            width: 200px;
+            height: 3px;
+            background: #f0f0f0;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .loading-progress-fill {
+            width: 0%;
+            height: 100%;
+            background: #2D7A32;
+            border-radius: 2px;
+            transition: width 0.3s ease-out;
+        }
+
+        /* Tema oscuro */
+        [data-theme="dark"] .loading-screen {
+            background: #0f172a;
+        }
+
+        [data-theme="dark"] .loading-brand {
+            color: #f1f5f9;
+        }
+
+        [data-theme="dark"] .loading-tagline {
+            color: #94a3b8;
+        }
+
+        [data-theme="dark"] .loading-progress {
+            background: #1e293b;
+        }
+
+        [data-theme="dark"] .loading-progress-fill {
+            background: #60a5fa;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .loading-container {
+                gap: 1.5rem;
+                padding: 1.5rem;
+            }
+
+            .loading-logo {
+                height: 60px;
+            }
+
+            .loading-brand {
+                font-size: 1.5rem;
+            }
+
+            .loading-progress {
+                width: 160px;
+            }
+        }
+
+        /* Main container */
+        #main {
+            min-height: 100vh;
+            width: 100%;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        body.app-loaded #loading-screen {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        body.app-loaded #main {
+            opacity: 1;
+        }
+    </style>
+    
+    <!-- Script mejorado para desarrollo -->
+    <script>
+        // Logo ya está inline, no necesitamos funciones de manejo
+        
+        // Configuración del entorno
+        const isDevelopment = window.location.hostname === 'localhost' || 
+                            window.location.hostname === '127.0.0.1' ||
+                            window.location.hostname.includes('dev');
+        
+        // Estado de carga
+        let loadingState = {
+            assetsLoaded: false,
+            dioxusReady: false,
+            timeoutReached: false
+        };
+        
+        // Función para actualizar la barra de progreso
+        function updateLoadingProgress(progress) {
+            const loadingBar = document.getElementById('loading-bar');
+            if (loadingBar) {
+                loadingBar.style.width = progress + '%';
+            }
+        }
+
+        // Función para actualizar el texto de carga
+        function updateLoadingText(text) {
+            const loadingTagline = document.querySelector('.loading-tagline');
+            if (loadingTagline) {
+                loadingTagline.textContent = text;
+            }
+        }
+        
+
+        
+        // Función para ocultar la pantalla de carga
+        function hideLoadingScreen() {
+            if (loadingState.assetsLoaded && (loadingState.dioxusReady || loadingState.timeoutReached)) {
+                document.body.classList.add('app-loaded');
+                const loadingScreen = document.getElementById('loading-screen');
+                if (loadingScreen) {
+                    loadingScreen.classList.add('hidden');
+                    setTimeout(() => {
+                        if (loadingScreen) {
+                            loadingScreen.remove();
+                        }
+                    }, 500);
+                }
+                
+                // El contenedor principal ya está visible por defecto
+            }
+        }
+        
+        // Verificar si los assets están cargados (simplificado)
+        function checkAssetsLoaded() {
+            console.log('🚀 Iniciando verificación de sistema...');
+            
+            // Verificar si el servidor está funcionando
+            fetch('./styles.css')
+                .then(response => {
+                    if (response.ok) {
+                        console.log('✅ Servidor funcionando correctamente');
+                        updateLoadingText('Cargando...');
+                    } else {
+                        console.warn('⚠️ Servidor con problemas de archivos estáticos');
+                        updateLoadingText('Cargando...');
+                    }
+                })
+                .catch(error => {
+                    console.warn('⚠️ No se pudo verificar el servidor:', error.message);
+                    updateLoadingText('Cargando...');
+                })
+                .finally(() => {
+                    // Simular progreso y continuar
+                    setTimeout(() => {
+                        loadingState.assetsLoaded = true;
+                        updateLoadingText('¡Listo!');
+                        updateLoadingProgress(100);
+                        hideLoadingScreen();
+                    }, 800);
+                });
+        }
+        
+        // Verificar si Dioxus está listo
+        function checkDioxusReady() {
+            const checkInterval = setInterval(() => {
+                const mainElement = document.getElementById('main');
+                if (mainElement && mainElement.children.length > 1) {
+                    clearInterval(checkInterval);
+                    loadingState.dioxusReady = true;
+                    updateLoadingText('¡Bienvenido!');
+                    hideLoadingScreen();
+                }
+            }, 100);
+            
+            // Timeout de seguridad
+            setTimeout(() => {
+                clearInterval(checkInterval);
+                loadingState.timeoutReached = true;
+                updateLoadingText('¡Listo!');
+                hideLoadingScreen();
+            }, 5000);
+        }
+        
+        // Inicialización cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Kairos - DOM cargado, iniciando verificación de assets...');
+            
+
+            
+            // Iniciar verificación de assets
+            checkAssetsLoaded();
+            
+            // Iniciar verificación de Dioxus
+            checkDioxusReady();
+            
+            // Simular progreso de carga
+            let progress = 0;
+            const progressInterval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress > 90) progress = 90;
+                updateLoadingProgress(progress);
+            }, 200);
+            
+            // Limpiar intervalo cuando se complete
+            setTimeout(() => {
+                clearInterval(progressInterval);
+            }, 3000);
+        });
+        
+        // Log para desarrollo
+        if (isDevelopment) {
+            console.log('🌱 Kairos Dev Mode - Index cargado');
+            console.log('📍 Hostname:', window.location.hostname);
+            console.log('🔗 URL:', window.location.href);
+            console.log('📁 Directorio actual:', window.location.pathname);
+            console.log('🔧 Para resolver problemas de archivos estáticos:');
+            console.log('   1. Verifica que el servidor Dioxus esté corriendo');
+            console.log('   2. Verifica la configuración en dioxus.config.toml');
+            console.log('   3. Los archivos estáticos deben estar en /public/');
+            console.log('   4. El logo se carga desde ./assets/logo.svg');
+        }
+        
+                // Manejo de errores global
+        window.addEventListener('error', function(e) {
+            console.error('Error en la aplicación:', e.message || 'Error desconocido');
+            updateLoadingText('Error de conexión');
+        });
+
+        // Manejo de errores de recursos
+        window.addEventListener('unhandledrejection', function(e) {
+            console.error('Promesa rechazada:', e.reason ? e.reason.toString() : 'Error desconocido');
+            updateLoadingText('Error de conexión');
+        });
+    </script>
+</body>
+</html>

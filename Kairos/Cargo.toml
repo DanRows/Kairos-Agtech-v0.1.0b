@@ -1,0 +1,221 @@
+# ===============================
+# Kairos Workspace - Cargo.toml de Máxima Calidad
+# Configuración profesional para desarrollo y producción
+# ===============================
+
+[workspace]
+resolver = "2"
+members = [
+    "backend",
+    "frontend", 
+    "kairos-common",
+]
+
+# Configuración de exclusiones si fuera necesario
+exclude = [
+    "target",
+    "docs/examples",
+    "benchmarks",
+]
+
+# ===============================
+# Perfiles de Compilación Optimizados
+# ===============================
+
+# Perfil de desarrollo: Optimizado para velocidad de compilación
+[profile.dev]
+opt-level = 0              # Sin optimización para compilación rápida
+debug = true               # Símbolos de debug completos
+debug-assertions = true    # Assertions habilitadas
+overflow-checks = true     # Verificación de overflow
+lto = false               # Sin LTO para compilación rápida
+panic = "unwind"          # Mejor para debugging
+codegen-units = 256       # Máximo paralelismo
+incremental = true        # Compilación incremental
+rpath = false
+
+# Perfil de release: Máxima optimización para producción
+[profile.release]
+opt-level = 3             # Máxima optimización
+debug = false             # Sin símbolos de debug 
+debug-assertions = false  # Sin assertions
+overflow-checks = false   # Sin verificación de overflow
+lto = "fat"              # LTO agresivo para menor tamaño
+panic = "abort"          # Menor tamaño de binario
+codegen-units = 1        # Máxima optimización
+incremental = false      # Sin incremental en release
+rpath = false
+strip = true             # Eliminar símbolos
+
+# Perfil específico para WASM en desarrollo
+[profile.wasm-dev]
+inherits = "dev"
+opt-level = 1            # Optimización mínima para WASM
+debug = true
+panic = "abort"          # Requerido para WASM
+overflow-checks = true
+
+# Perfil específico para WASM en producción  
+[profile.wasm-release]
+inherits = "release"
+opt-level = "s"          # Optimizar para tamaño en WASM
+lto = "fat"
+panic = "abort"
+codegen-units = 1
+
+# Perfil para el servidor en desarrollo
+[profile.server-dev]
+inherits = "dev"
+opt-level = 1            # Ligera optimización para mejor performance
+debug = true
+panic = "unwind"         # Mejor para debugging del servidor
+
+# Perfil para el servidor en producción
+[profile.server-release]
+inherits = "release"
+opt-level = 3
+lto = "thin"             # LTO más rápido que "fat"
+panic = "abort"
+
+# Perfil para testing optimizado
+[profile.test]
+opt-level = 1            # Ligera optimización para tests más rápidos
+debug = true
+debug-assertions = true
+overflow-checks = true
+incremental = true
+
+# Perfil para benchmarking
+[profile.bench]
+opt-level = 3
+debug = false
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+
+# Perfil experimental para desarrollo Android/Mobile
+[profile.android-dev]
+inherits = "dev"
+opt-level = 1
+debug = true
+panic = "abort"
+
+# ===============================
+# Configuración de Dependencias del Workspace
+# ===============================
+[workspace.dependencies]
+# Logging y tracing
+log = "0.4"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# Serialización
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Async runtime
+tokio = { version = "1.0", features = ["full"] }
+futures = "0.3"
+
+# Networking
+reqwest = { version = "0.11", features = ["json", "stream"] }
+
+# Date/Time
+chrono = { version = "0.4", features = ["serde"] }
+
+# UUID generation
+uuid = { version = "1.0", features = ["v4", "serde"] }
+
+# Error handling
+thiserror = "1.0"
+anyhow = "1.0"
+
+# Testing
+proptest = "1.0"
+
+# ===============================
+# Configuración de Lints del Workspace
+# ===============================
+[workspace.lints.rust]
+# Lints de Rust habilitados
+unsafe_code = "forbid"
+unused_imports = "warn"
+unused_variables = "warn"
+dead_code = "warn"
+unreachable_code = "warn"
+unreachable_patterns = "warn"
+unused_must_use = "warn"
+rust_2018_idioms = "warn"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+# Lints de Clippy habilitados
+all = "warn"
+pedantic = "warn"
+nursery = "warn"
+cargo = "warn"
+
+# Lints específicos más estrictos
+missing_docs_in_private_items = "warn"
+undocumented_unsafe_blocks = "deny"
+multiple_crate_versions = "warn"
+
+# Permitir algunos lints específicos para mejor ergonomía
+too_many_arguments = "allow"
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+
+# ===============================
+# Configuración de Metadatos del Workspace  
+# ===============================
+[workspace.metadata]
+# Información general del workspace
+name = "Kairos Agtech Platform"
+description = "Plataforma completa de logística predictiva para el sector agrícola"
+authors = ["Kairos Team <team@kairos.com>"]
+repository = "https://github.com/kairos/kairos"
+license = "MIT"
+homepage = "https://kairos.agtech.com"
+documentation = "https://docs.kairos.agtech.com"
+
+# Configuración para tools externos
+[workspace.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+# Configuración para cargo-machete (detección de dependencias no usadas)
+[workspace.metadata.cargo-machete]
+ignored = ["dev-dependencies"]
+
+# Configuración para cargo-audit (auditoría de seguridad)
+[workspace.metadata.audit]
+db-path = "~/.cargo/advisory-db"
+
+# ===============================
+# Configuración de Features del Workspace
+# ===============================
+[workspace.features]
+# Features por defecto
+default = ["backend-default", "frontend-default"]
+
+# Features del backend
+backend-default = []
+backend-postgres = []
+backend-sqlite = []
+
+# Features del frontend  
+frontend-default = []
+frontend-pwa = []
+frontend-offline = []
+
+# Features de desarrollo
+dev = ["backend-dev", "frontend-dev"]
+backend-dev = []
+frontend-dev = []
+
+# Features de producción
+prod = ["backend-prod", "frontend-prod"]
+backend-prod = []
+frontend-prod = []
+ 

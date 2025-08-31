@@ -1,0 +1,103 @@
+# ===============================
+# Kairos Frontend - Configuración Dioxus Personalizada
+# Configuración optimizada para Dioxus 0.7.0-rc.0
+# ===============================
+
+[application]
+name = "Kairos"
+version = "0.1.0"
+authors = ["Kairos Team <team@kairos.com>"]
+description = "Kairos - Logística Predictiva para el Agro"
+default_platform = "web"
+
+# ===============================
+# Configuración Web
+# ===============================
+[web]
+title = "Kairos Agtech 🌱 - Logística Predictiva"
+base_path = "/"
+# Configuración específica para 0.7.0-rc.0
+history_mode = "hash"  # Usar hash routing para evitar problemas de historial
+# Configuración de fallback para SPA
+fallback = "index.html"
+# Montar la aplicación en el div #main
+mount_id = "main"
+# Directorio público para archivos estáticos
+public_dir = "public"
+# Configuración para servir archivos estáticos
+serve_static = true
+
+# Template personalizado
+[web.app]
+index_template = "public/index.html"
+
+# ===============================
+# Configuración de Desarrollo
+# ===============================
+[web.dev]
+port = 8082
+host = "127.0.0.1"
+open = true
+hot_reload = true
+# Configuraciones adicionales para desarrollo
+live_reload = true
+# Configurar para evitar problemas de historial en desarrollo
+history_mode = "hash"
+# Headers personalizados para desarrollo
+[web.dev.headers]
+"X-Content-Type-Options" = "nosniff"
+"X-Frame-Options" = "SAMEORIGIN"
+"X-XSS-Protection" = "1; mode=block"
+"Referrer-Policy" = "strict-origin-when-cross-origin"
+
+# ===============================
+# Configuración de Producción
+# ===============================
+[web.prod]
+optimize = true
+minify = true
+# Configuración de producción
+history_mode = "hash"
+fallback = "index.html"
+# Montar la aplicación en el div #main
+mount_id = "main"
+# Directorio público para archivos estáticos
+public_dir = "public"
+# Configuración para servir archivos estáticos
+serve_static = true
+
+# ===============================
+# Configuración de Archivos Estáticos
+# ===============================
+[web.static]
+# Configurar tipos MIME para archivos estáticos
+mime_types = [
+    { extension = "js", mime_type = "application/javascript" },
+    { extension = "css", mime_type = "text/css" },
+    { extension = "json", mime_type = "application/json" },
+    { extension = "png", mime_type = "image/png" },
+    { extension = "jpg", mime_type = "image/jpeg" },
+    { extension = "jpeg", mime_type = "image/jpeg" },
+    { extension = "gif", mime_type = "image/gif" },
+    { extension = "svg", mime_type = "image/svg+xml" },
+    { extension = "ico", mime_type = "image/x-icon" },
+    { extension = "woff", mime_type = "font/woff" },
+    { extension = "woff2", mime_type = "font/woff2" },
+    { extension = "ttf", mime_type = "font/ttf" },
+    { extension = "eot", mime_type = "application/vnd.ms-fontobject" },
+    { extension = "avif", mime_type = "image/avif" },
+    { extension = "webp", mime_type = "image/webp" }
+]
+
+# ===============================
+# Configuración de Assets (Dioxus 0.7.0)
+# ===============================
+[web.asset]
+# Directorio donde se buscan los assets con asset!()
+asset_dir = "assets"
+# Habilitar optimización de assets
+optimize_assets = true
+# Generar assets con hash para cache-busting
+hash_assets = true
+# Formatos de imagen optimizados
+image_formats = ["avif", "webp", "png", "jpg", "svg"]

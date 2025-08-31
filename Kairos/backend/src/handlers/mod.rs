@@ -1,0 +1,11 @@
+// legacy removido
+pub mod lots;
+pub mod events;
+pub mod producers;
+pub mod public;
+pub mod tokens;
+pub mod shipments;
+pub mod purchases;
+pub mod admin;
+pub mod debug;
+pub mod blockchain;

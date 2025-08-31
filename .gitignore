@@ -1,0 +1,69 @@
+# ===============================================
+# KAIROS - GITIGNORE CONSOLIDADO
+# ===============================================
+
+# Rust build artifacts
+target/
+**/target/
+kairos/target/
+kairos/target_backend/
+kairos/target_frontend/
+Cargo.lock
+
+# Dioxus / frontend build artifacts
+kairos/frontend/dist/
+target_frontend/
+pkg/
+dist/
+.dioxus/
+
+# Environment variables (seguridad crítica)
+.env
+kairos/.env
+.env.local
+.env.production
+
+# Logs
+*.log
+kairos/kairos_startup.log
+kairos/salida_completa10.log
+kairos/salida_frontend.log
+
+# OS/editor junk
+**/.DS_Store
+**/Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node modules
+node_modules/
+
+# Database
+*.db
+*.sqlite
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+
+# Local backups / generated schema backups
+kairos/backend/backups/
+*.backup
+
+# Test coverage and reports
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Blockchain security files
+*.key
+*.pem
+*keypair*
+*wallet*
+*_temp/
+*temp/
